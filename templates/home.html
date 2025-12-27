@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="mb-3">Collections</h5>
+    <div class="list-group">
+      {% for c in collections %}
+        <a class="list-group-item list-group-item-action" href="/c/{{c}}/">{{ c }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

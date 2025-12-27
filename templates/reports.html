@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h4 class="mb-3">Reports (Mongo Views)</h4>
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5>Unpaid Payments (view_unpaid_payments)</h5>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>payment_id</th><th>patient_id</th><th>patient_name</th><th>amount</th><th>created_at</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for x in unpaid %}
+          <tr>
+            <td>{{x.payment_id}}</td>
+            <td>{{x.patient_id}}</td>
+            <td>{{x.patient_name}}</td>
+            <td>{{x.amount}}</td>
+            <td>{{x.created_at}}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="9" class="text-center text-muted">No unpaid rows</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5>Doctor Workload (view_doctor_workload)</h5>
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>doctor_id</th><th>doctor_name</th><th>specialty</th><th>total_visits</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for x in workload %}
+          <tr>
+            <td>{{x.doctor_id}}</td>
+            <td>{{x.doctor_name}}</td>
+            <td>{{x.specialty}}</td>
+            <td>{{x.total_visits}}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="9" class="text-center text-muted">No workload rows</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
