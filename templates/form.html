@@ -1,20 +1,54 @@
 {% extends "base.html" %}
-{% block content %}
-<div class="card shadow-sm">
-  <div class="card-body">
-    <h4 class="mb-3">
-      {% if mode == "create" %}Create{% else %}Edit{% endif %}
-      - {{ collection }}
-    </h4>
+{% load dict_extras %}
+{% block title %}{{ collection }} Form | Hospital UI{% endblock %}
+{% block page_title %}
+  {% if mode == "create" %}Create{% else %}Edit{% endif %} - {{ collection }}
+{% endblock %}
+{% block page_subtitle %}Fill fields then save{% endblock %}
 
-    <form method="post" class="row g-3">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <div class="d-flex gap-2">
-        <button class="btn btn-success" type="submit">Save</button>
-        <a class="btn btn-outline-secondary" href="/c/{{collection}}/">Back</a>
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-xl-8">
+    <div class="card shadow-soft">
+      <div class="card-body p-4">
+
+        <form method="post" class="row g-3">
+          {% csrf_token %}
+
+          {% for field in form %}
+            <div class="col-12">
+              <label class="form-label fw-semibold">{{ field.label }}</label>
+
+              {% if field.field.widget.input_type == "checkbox" %}
+                <div class="form-check">
+                  {{ field|add_class:"form-check-input" }}
+                  <label class="form-check-label">فعال</label>
+                </div>
+              {% else %}
+                {{ field|add_class:"form-control" }}
+              {% endif %}
+
+              {% if field.help_text %}
+                <div class="form-text">{{ field.help_text }}</div>
+              {% endif %}
+              {% for error in field.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+
+          <div class="col-12 d-flex gap-2 mt-2">
+            <button class="btn btn-success px-4" type="submit">
+              <i class="bi bi-check2-circle ms-1"></i>Save
+            </button>
+            <a class="btn btn-outline-secondary px-4" href="/c/{{collection}}/">
+              <i class="bi bi-arrow-right ms-1"></i>Back
+            </a>
+          </div>
+        </form>
+
       </div>
-    </form>
+    </div>
   </div>
 </div>
 {% endblock %}
